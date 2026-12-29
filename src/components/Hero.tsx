@@ -10,7 +10,7 @@ export default function Hero() {
       <div className="absolute inset-0">
         <Image
           src="/motorcycle.jpg"
-          
+          alt="IJABO Transport motorcycle — smart mobility in Rwanda"
           fill
           priority
           className="object-cover object-center"
