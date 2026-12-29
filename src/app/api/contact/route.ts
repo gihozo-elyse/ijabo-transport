@@ -49,6 +49,9 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ success: true, message: "Message sent successfully!" }, { status: 201 });
   } catch (err: unknown) {
     console.error("Contact API error:", err);
+    if (!process.env.MONGODB_URI) {
+      return NextResponse.json({ error: "Database not configured yet. Please try again later." }, { status: 503 });
+    }
     return NextResponse.json({ error: "Server error. Please try again later." }, { status: 500 });
   }
 }
